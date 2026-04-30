@@ -268,9 +268,18 @@ static PSDP_OPTION getAttributesList(char*urlSafeAddr) {
     err = 0;
 
     if (IS_SUNSHINE()) {
+<<<<<<< HEAD
         // Send client feature flags to Sunshine hosts
         uint32_t moonlightFeatureFlags = ML_FF_FEC_STATUS | ML_FF_SESSION_ID_V1;
         snprintf(payloadStr, sizeof(payloadStr), "%" PRIu32, moonlightFeatureFlags);
+=======
+        // Send client feature flags to Sunshine hosts.
+        // ML_FF_MIC_INPUT advertises that this client supports the mic audio passthrough
+        // feature (P2 / SS_MIC_OPUS_PTYPE = 0x5510). The host (H3) gates decoder and
+        // WASAPI resource allocation on this bit being present.
+        uint32_t moonlightFeatureFlags = ML_FF_FEC_STATUS | ML_FF_SESSION_ID_V1 | ML_FF_MIC_INPUT;
+        snprintf(payloadStr, sizeof(payloadStr), "%u", moonlightFeatureFlags);
+>>>>>>> d7e95d5 (P3: capability negotiation, client side)
         err |= addAttributeString(&optionHead, "x-ml-general.featureFlags", payloadStr);
 
         // New-style control stream encryption is low overhead, so we enable it any time it is supported
